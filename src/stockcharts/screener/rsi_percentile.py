@@ -114,7 +114,7 @@ def _process_ticker_df(
         current_rsi = float(rsi_valid.iloc[-1])
 
         # Percentile: what fraction of historical RSI values are <= current
-        rsi_arr = rsi_valid.values.astype(float)
+        rsi_arr = rsi_valid.to_numpy(dtype=float)
         percentile = float(np.sum(rsi_arr <= current_rsi) / len(rsi_arr) * 100)
 
         volume_window = min(20, len(df))

@@ -44,6 +44,10 @@ from stockcharts.data.cache import cache_stats, clear_cache
 from stockcharts.data.fetch import fetch_ohlc
 from stockcharts.data.warmer import start_warmer, warmer_status
 
+# Dash builds dash_table.DataTable dynamically, so type checkers disagree on whether
+# it exists; going through an untyped alias keeps every mypy version happy.
+_dash_table: Any = dash_table
+
 # Background callback manager (uses a local disk cache for task state)
 _bg_cache = diskcache.Cache(os.path.join(os.path.dirname(__file__), ".bg_cache"))
 background_manager = DiskcacheManager(_bg_cache)
@@ -551,7 +555,7 @@ def build_layout() -> html.Div:
                     html.Div(
                         id="table-container",
                         children=[
-                            dash_table.DataTable(
+                            _dash_table.DataTable(
                                 id="results-table",
                                 columns=[],
                                 data=[],

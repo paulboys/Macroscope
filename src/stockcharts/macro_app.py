@@ -48,6 +48,10 @@ from stockcharts.theme import (
     _label,
 )
 
+# Dash builds dash_table.DataTable dynamically, so type checkers disagree on whether
+# it exists; going through an untyped alias keeps every mypy version happy.
+_dash_table: Any = dash_table
+
 _bg_cache = diskcache.Cache(os.path.join(os.path.dirname(__file__), ".bg_cache_macro"))
 background_manager = DiskcacheManager(_bg_cache)
 
@@ -336,7 +340,7 @@ def build_macro_layout() -> html.Div:
     watchlist = _card(
         [
             html.H3("Watchlist", style={"color": TEXT, "fontSize": "16px", "marginTop": "0"}),
-            dash_table.DataTable(
+            _dash_table.DataTable(
                 id="watchlist-table",
                 columns=[
                     {"name": "Indicator", "id": "indicator"},
