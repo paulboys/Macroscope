@@ -1,0 +1,14 @@
+A-raw: context 2496, test 204 over 17 dates
+Mixed precision is not supported for CPU inference, so it has been automatically disabled
+  done in 476.6s -> IC +0.0868 t=+1.22
+B-xsection: context 2496, test 204 over 17 dates
+Mixed precision is not supported for CPU inference, so it has been automatically disabled
+  done in 366.2s -> IC +0.0675 t=+0.83
+
+======================================================================================
+nori-6m
+              MAE   WAPE     IC   IC_t  n_dates     LS  cover80%     secs
+variant                                                                  
+A-raw      0.0367 1.1116 0.0868 1.2245       17 0.0077   61.7647 476.6000
+B-xsection 0.0273 1.0076 0.0675 0.8316       17 0.0054   62.2549 366.2000
+======================================================================================

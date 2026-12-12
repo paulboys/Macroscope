@@ -1,0 +1,1 @@
+C:\Python314\python.exe: can't open file 'C:\\Users\\User\\Documents\\StockCharts\\frame_names.parquet': [Errno 2] No such file or directory

@@ -36,11 +36,11 @@ jobs:
 
       - name: Type checking (mypy)
         run: |
-          mypy src/stockcharts
+          mypy src/stockcharts src/stock_agent
 
       - name: Docstring style (pydocstyle)
         run: |
-          pydocstyle src/stockcharts
+          pydocstyle src/stockcharts src/stock_agent
 
       - name: Run tests with coverage
         run: |

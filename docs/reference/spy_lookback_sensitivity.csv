@@ -1,0 +1,7 @@
+ticker,lookback,bars,n_segments,event,event_date,nearest_pivot_gap_days
+SPY,2y,501,6,tariff selloff low,2025-04-07,4
+SPY,5y,1254,6,tariff selloff low,2025-04-07,2
+SPY,10y,2512,10,tariff selloff low,2025-04-07,724
+SPY,10y,2512,10,COVID low,2020-03-23,28
+SPY,max,8475,22,tariff selloff low,2025-04-07,724
+SPY,max,8475,22,COVID low,2020-03-23,28
