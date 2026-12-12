@@ -13,3 +13,10 @@
     options:
       show_root_heading: true
       heading_level: 3
+
+## SEC Insider-Trading Screening
+
+::: stockcharts.screener.sec_insider
+    options:
+      show_root_heading: true
+      heading_level: 3

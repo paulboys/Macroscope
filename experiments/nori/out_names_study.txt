@@ -1,0 +1,31 @@
+train rows 32,303  (1993-03-15 to 2006-11-20)
+test  rows 92,599  over 331 dates (2007-01-05 to 2026-09-10)
+names per test date: median 288
+
+==============================================================================
+### A - raw   train (32303, 32)  test (92599, 32)
+                    IC    IC_t  n_dates
+model                                  
+ridge           0.0058  0.9034      331
+gbm             0.0299  5.2727      331
+naive-momentum -0.0286 -4.3431      331
+naive-reversal  0.0286  4.3431      331
+
+ridge IC            +0.0058
+shuffled null       mean -0.0196  sd 0.0204  max +0.0521
+excess over null    +0.0254 +/- 0.0204  (+1.25 null sd)
+empirical p-value   0.080   (8/100 shuffled draws >= observed)
+
+==============================================================================
+### B - demeaned + ranked   train (32303, 32)  test (92599, 32)
+                    IC    IC_t  n_dates
+model                                  
+ridge           0.0180  2.6525      331
+gbm             0.0233  4.4931      331
+naive-momentum -0.0286 -4.3431      331
+naive-reversal  0.0286  4.3431      331
+
+ridge IC            +0.0180
+shuffled null       mean +0.0006  sd 0.0280  max +0.0677
+excess over null    +0.0174 +/- 0.0280  (+0.62 null sd)
+empirical p-value   0.280   (28/100 shuffled draws >= observed)

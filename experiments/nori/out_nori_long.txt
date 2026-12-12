@@ -1,0 +1,66 @@
+Mixed precision is not supported for CPU inference, so it has been automatically disabled
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Temp\claude\C--Users-User-Documents-StockCharts\9f814e26-843e-4f4e-84cc-0e63fced2cd7\scratchpad\nori_long.py", line 66, in <module>
+    q = np.asarray(reg.predict(te[feat_cols].to_numpy(np.float32),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\api.py", line 924, in predict
+    return self._predict_distribution(X, output_type=output_type, quantiles=quantiles)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\api.py", line 1282, in _predict_distribution
+    bank = predictor.predict(self.X_train_, y_norm, X_test, return_distribution=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\inference\predictor.py", line 639, in predict
+    return self._predict_reg(x_train, y_train, x_test, return_distribution=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\inference\predictor.py", line 1790, in _predict_reg
+    return self._predict_reg_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\inference\predictor.py", line 1854, in _predict_reg_impl
+    return predict_single(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\inference\predictor.py", line 2762, in _predict_reg_single
+    return self._predict_reg_single_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\inference\predictor.py", line 3184, in _predict_reg_single_impl
+    output = self._apply_context_cache_exact_safe(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\inference\predictor.py", line 2407, in _apply_context_cache_exact_safe
+    return bare_model.apply_context_cache(x_test, context, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\model\transformer.py", line 961, in apply_context_cache
+    outputs.append(_run_chunk(start, end))
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\model\transformer.py", line 939, in _run_chunk
+    x_q = self._encode_x_rows(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\model\transformer.py", line 573, in _encode_x_rows
+    encoded = self.encoder_x(x_part)["data"]
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\torch\nn\modules\container.py", line 253, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\model\encoders.py", line 408, in forward
+    x_emb = self.numeric_mlp(x)
+            ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\miniforge3\envs\nori\Lib\site-packages\synthefy_nori\model\encoders.py", line 269, in forward
+    beta = torch.tanh(beta)  # (S, F, k), -1~1
+           ^^^^^^^^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 1628160000 bytes.

@@ -39,6 +39,9 @@ Thumbs.db
 *.xlsx
 *.parquet
 
+# OHLC data cache
+/cache/
+
 # Generated charts/images (but not src/stockcharts/charts source code)
 /charts/
 /my_charts/
@@ -46,6 +49,10 @@ output/
 results/
 *.png
 !heiken_ashi.png
+
+# Reference model output, kept so the docs can point at a real example
+!/docs/reference/
+!/docs/reference/*.csv
 
 # Test files (exclude test scripts in root, but include tests/ directory)
 /test_*.py
@@ -56,3 +63,7 @@ test_nasdaq_fetch.py
 # Coverage and built docs
 .coverage*
 site/
+
+# Nori chunks cache
+experiments/nori/nori_chunks*/
+

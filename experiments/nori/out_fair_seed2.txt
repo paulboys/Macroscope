@@ -1,0 +1,31 @@
+train 32,303 rows
+test  14,895 rows over 331 dates, 45 names/date (subsampled from 92,599)
+  naive-reversal  IC +0.0152  t +1.54
+           ridge  IC +0.0124  t +1.19
+             gbm  IC +0.0397  t +3.87
+Mixed precision is not supported for CPU inference, so it has been automatically disabled
+    chunk 1/15 (459s elapsed)
+    chunk 2/15 (955s elapsed)
+    chunk 3/15 (1464s elapsed)
+    chunk 4/15 (1969s elapsed)
+    chunk 5/15 (2475s elapsed)
+    chunk 6/15 (2991s elapsed)
+    chunk 7/15 (3500s elapsed)
+    chunk 8/15 (4003s elapsed)
+    chunk 9/15 (4505s elapsed)
+    chunk 10/15 (5008s elapsed)
+    chunk 11/15 (5510s elapsed)
+    chunk 12/15 (6009s elapsed)
+    chunk 13/15 (6512s elapsed)
+    chunk 14/15 (7015s elapsed)
+    chunk 15/15 (7503s elapsed)
+
+======================================================================================
+                   IC   IC_t  n_dates  dates>0  train_rows      secs
+model                                                               
+naive-reversal 0.0152 1.5395      331   0.5378       32303    0.0000
+ridge          0.0124 1.1874      331   0.5136       32303    0.0000
+gbm            0.0397 3.8744      331   0.5770       32303    0.0000
+nori-6m        0.0703 6.5003      331   0.6405        2500 7503.2000
+======================================================================================
+train_rows shows the handicap: Nori sees CONTEXT_CAP rows, the others all of them.

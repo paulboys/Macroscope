@@ -73,6 +73,11 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.pytest.ini_options]
+# Lets tests import shared helpers from each other as ``tests.unit.<module>``
+# when pytest is run directly (as CI does) rather than via ``python -m pytest``.
+pythonpath = ["."]
+
 [tool.ruff]
 line-length = 100
 

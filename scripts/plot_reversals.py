@@ -58,11 +58,11 @@ def plot_heiken_ashi_chart(ha: pd.DataFrame, ticker: str, interval: str) -> None
     # Determine colors (green if close >= open, red otherwise)
     colors = [
         "green" if ha_close >= ha_open else "red"
-        for ha_open, ha_close in zip(ha["HA_Open"], ha["HA_Close"])
+        for ha_open, ha_close in zip(ha["HA_Open"], ha["HA_Close"], strict=False)
     ]
 
     # Draw candlesticks
-    for i, (date_num, (_idx, row)) in enumerate(zip(dates, ha.iterrows())):
+    for i, (date_num, (_idx, row)) in enumerate(zip(dates, ha.iterrows(), strict=False)):
         # Vertical line for high-low range
         ax.plot(
             [date_num, date_num],

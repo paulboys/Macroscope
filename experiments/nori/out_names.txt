@@ -1,0 +1,19 @@
+benchmark SPY 8483 bars from 1993-01-29
+scanning 1100 candidates for >=15y history
+  scanned   100  kept   29 (+29)
+  scanned   200  kept   55 (+26)
+  scanned   300  kept   84 (+29)
+  scanned   400  kept  109 (+25)
+  scanned   500  kept  131 (+22)
+  scanned   600  kept  159 (+28)
+  scanned   700  kept  196 (+37)
+  scanned   800  kept  241 (+45)
+  scanned   900  kept  268 (+27)
+  scanned  1000  kept  297 (+29)
+  scanned  1100  kept  300 (+3)
+
+names 300, rows 125,449
+dates 8444, 1993-03-01 to 2026-09-21
+median names per date 14
+memory 29 MB
+wrote C:/Users/User/AppData/Local/Temp/claude/C--Users-User-Documents-StockCharts/9f814e26-843e-4f4e-84cc-0e63fced2cd7/scratchpad/frame_names.parquet

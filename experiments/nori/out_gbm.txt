@@ -1,0 +1,26 @@
+train 32,303  test 92,599 over 331 dates, median 288 names/date
+
+gbm        IC +0.0299  t +5.27
+reversal   IC +0.0286  t +4.34
+
+1. PERMUTATION NULL (100 draws, target shuffled within date)
+   null mean +0.0010  sd 0.0098  max +0.0230
+   observed +0.0299 -> excess +2.95 null sd
+   empirical p 0.000  (0/100 draws >= observed)
+
+2. SUB-PERIOD IC
+   period          n    gbm IC       t  reversal IC
+   2007-2010    68   +0.0650   +4.92      +0.0481
+   2011-2014    67   +0.0306   +3.01      +0.0123
+   2015-2018    67   +0.0369   +3.51      +0.0482
+   2019-2022    67   +0.0132   +0.90      +0.0109
+   2023-2026    62   +0.0010   +0.08      +0.0227
+   dates with gbm IC > 0: 60.7%
+
+3. AGREEMENT WITH -trailing_return
+   per-date rank correlation of gbm vs reversal: mean +0.1544  median +0.1785
+   pooled Spearman: +0.0282
+
+4. ABLATIONS
+   drop 4 return lags                     28 feats  IC +0.0252  t +4.25
+   drop lags + other recent-return cols   25 feats  IC +0.0250  t +4.02
